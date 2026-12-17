@@ -1,9 +1,68 @@
 import { ProjectType } from "@/types/project.type";
 import React from "react";
+import FeaturedProjectCard from "./FeaturedProjectCard";
 import "./Projects.modules.scss";
 
 const ProjectSection: React.FC = () => {
   const projects = [
+    {
+      name: "SMMS — Smart Mosque Management System",
+      category: "Android TV · Local-first",
+      description:
+        "An Android TV that acts as the mosque's display, server, and admin hub. The embedded Ktor service, Room database, and bundled React dashboard let mosque staff manage prayer schedules, officers, announcements, media, and Jumu'ah and Ramadan modes without a cloud dependency.",
+      highlights: [
+        "Compose for TV display, embedded Ktor API, Room/SQLite storage, and web admin in one installable APK.",
+        "Prayer schedules, iqamah, officers, Jumu'ah, Ramadan, announcements, audio, media, and backup/restore managed from the TV-hosted dashboard.",
+        "NTP/HTTP clock sync and ESP32 sound-system power control over the mosque LAN.",
+      ],
+      image: "/projects/smms-display.webp",
+      imageAlt:
+        "SMMS prayer-time display running on an Android TV, showing the next prayer and a countdown.",
+      insetImage: "/projects/smms-dashboard.webp",
+      insetImageAlt: "SMMS dashboard for mosque staff.",
+      insetAspect: "landscape",
+      tags: [
+        "Kotlin",
+        "Jetpack Compose",
+        "Ktor",
+        "Room",
+        "React",
+        "TypeScript",
+        "ESP32",
+      ],
+      url: "",
+      featured: true,
+    },
+    {
+      name: "Absensi Sekolah — Student Attendance & Academic Platform",
+      category: "Web platform + Android teacher app",
+      description:
+        "An end-to-end attendance and academic platform for a school: a FastAPI/PostgreSQL server, a role-based Next.js web app for admins and teachers, and an Android client for teachers. It covers daily and class attendance, integrated assessment, report cards, and on-premise deployment.",
+      highlights: [
+        "FastAPI + PostgreSQL/pgvector backend with JWT/RBAC, face verification (OpenCV SFace/YuNet), QR student cards, and PDF/Excel reports.",
+        "Next.js workflows for scheduling, KBM attendance, integrated grading, and E-Rapor in KKM, K13, and Kurikulum Merdeka modes.",
+        "Expo/React Native teacher app with server auto-discovery, attendance/KBM entry, homeroom recaps, and authenticated PDF report review.",
+      ],
+      image: "/projects/absensi-web.webp",
+      imageAlt:
+        "Absensi Sekolah web app showing E-Rapor configuration for a school year.",
+      insetImage: "/projects/absensi-mobile.webp",
+      insetImageAlt: "Absensi Guru Android app showing automatic server discovery.",
+      insetAspect: "portrait",
+      tags: [
+        "FastAPI",
+        "PostgreSQL",
+        "pgvector",
+        "Next.js",
+        "TypeScript",
+        "React Native",
+        "Expo",
+        "OpenCV",
+        "Docker",
+      ],
+      url: "",
+      featured: true,
+    },
     {
       name: "FlowClass — Education Management Platform",
       tags: [
@@ -62,65 +121,92 @@ const ProjectSection: React.FC = () => {
       url: "https://ribath-almusthofa.org/",
     },
   ] as ProjectType[];
+  const featuredProjects = projects.filter((project) => project.featured);
+  const selectedProjects = projects.filter((project) => !project.featured);
+
   return (
     <section className="py-14 w-full container project-section" id="projects">
       <div className="w-full flex flex-col justify-center items-center gap-y-10">
         <div className="w-full flex flex-col gap-y-2 items-center">
           <h1 className="text-center text-4xl">Selected Projects</h1>
           <p className="text-center text-white/80 max-w-2xl">
-            A curated set of projects from SaaS, public sector systems, and data
-            automation work.
+            Selected work across local-first infrastructure, school operations,
+            SaaS, public services, and data automation.
           </p>
         </div>
 
-        <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-4">
-          {projects.map((project) => {
-            const hasLink = !!project.url?.trim();
-            const CardWrapper = ({
-              children,
-            }: {
-              children: React.ReactNode;
-            }) =>
-              hasLink ? (
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block rounded-lg border border-white/10 bg-white/5 p-4 outline-none focus-visible:ring-2 focus-visible:ring-destructive focus-visible:ring-offset-2 focus-visible:ring-offset-gray-800"
-                  aria-label={`Open project: ${project.name}`}
-                >
-                  {children}
-                </a>
-              ) : (
-                <div className="rounded-lg border border-white/10 bg-white/5 p-4">
-                  {children}
-                </div>
-              );
+        <div className="w-full flex flex-col gap-4">
+          <div className="flex items-center gap-3">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-white/60">
+              Featured case studies
+            </h2>
+            <span aria-hidden="true" className="h-px flex-1 bg-white/10" />
+          </div>
+          <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-4">
+            {featuredProjects.map((project) => (
+              <FeaturedProjectCard key={project.name} project={project} />
+            ))}
+          </div>
+        </div>
 
-            return (
-              <CardWrapper key={project.name}>
-                <div className="flex flex-col gap-1">
-                  <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-                    <h3 className="text-lg font-semibold">{project.name}</h3>
-                    {hasLink ? (
-                      <span className="text-sm text-white/70">View</span>
-                    ) : null}
+        <div className="w-full flex flex-col gap-4">
+          <div className="flex items-center gap-3">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-white/60">
+              More selected work
+            </h2>
+            <span aria-hidden="true" className="h-px flex-1 bg-white/10" />
+          </div>
+          <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-4">
+            {selectedProjects.map((project) => {
+              const hasLink = !!project.url?.trim();
+              const CardWrapper = ({
+                children,
+              }: {
+                children: React.ReactNode;
+              }) =>
+                hasLink ? (
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block rounded-lg border border-white/10 bg-white/5 p-4 outline-none focus-visible:ring-2 focus-visible:ring-destructive focus-visible:ring-offset-2 focus-visible:ring-offset-gray-800"
+                    aria-label={`Open project: ${project.name}`}
+                  >
+                    {children}
+                  </a>
+                ) : (
+                  <div className="rounded-lg border border-white/10 bg-white/5 p-4">
+                    {children}
                   </div>
-                  <p className="text-sm text-white/80">{project.description}</p>
-                </div>
-                <div className="mt-3 flex flex-row flex-wrap gap-2">
-                  {project.tags.map((t) => (
-                    <span
-                      key={`${project.name}-${t}`}
-                      className="text-xs rounded-full bg-destructive/20 text-white px-2 py-1"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </CardWrapper>
-            );
-          })}
+                );
+
+              return (
+                <CardWrapper key={project.name}>
+                  <div className="flex flex-col gap-1">
+                    <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                      <h3 className="text-lg font-semibold">{project.name}</h3>
+                      {hasLink ? (
+                        <span className="text-sm text-white/70">View</span>
+                      ) : null}
+                    </div>
+                    <p className="text-sm text-white/80">
+                      {project.description}
+                    </p>
+                  </div>
+                  <div className="mt-3 flex flex-row flex-wrap gap-2">
+                    {project.tags.map((t) => (
+                      <span
+                        key={`${project.name}-${t}`}
+                        className="text-xs rounded-full bg-destructive/20 text-white px-2 py-1"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </CardWrapper>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
