@@ -1,5 +1,6 @@
 import { Analytics } from "@vercel/analytics/react";
 import { Head, Html, Main, NextScript } from "next/document";
+import type { ReactElement } from "react";
 type Meta = {
   title: string;
   description: string;
@@ -11,7 +12,7 @@ type Meta = {
  *
  * @returns The JSX element representing the Document component.
  */
-export default function Document(): JSX.Element {
+export default function Document(): ReactElement {
   const START_EXPERIENCE = parseInt(process.env.START_EXPERIENCE || "0");
   const experience = new Date().getFullYear() - START_EXPERIENCE;
   const siteUrl =
